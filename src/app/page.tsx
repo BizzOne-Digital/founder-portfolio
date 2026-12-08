@@ -8,7 +8,6 @@ import {
   LightningIcon,
   MirrorIcon,
   ArrowRightIcon,
-  ExternalLinkIcon,
 } from "./components/Icons";
 
 // ─── DATA ───────────────────────────────────────────────────────────────────
@@ -37,7 +36,7 @@ const ecosystemBrands = [
     Icon: SoundwaveIcon,
     logo: "/kroakpng.png",
     accent: "#9d8bd6",
-    href: "#",
+    href: "https://share.google/4pLmnTHAJZvzAhMo9",
   },
   {
     name: "ABCL",
@@ -45,7 +44,7 @@ const ecosystemBrands = [
     Icon: LightningIcon,
     logo: "/abclpng.png",
     accent: "#5f8fd6",
-    href: "#",
+    href: "https://ahmedabadboxcricket.in/",
   },
   {
     name: "Aeon Salon",
@@ -53,7 +52,7 @@ const ecosystemBrands = [
     Icon: MirrorIcon,
     logo: "/logos/aeon.png",
     accent: "#d6c9e8",
-    href: "#",
+    href: "https://aeonsalon.in",
   },
   {
     name: "Handandpaw.in",
@@ -73,62 +72,51 @@ const flightPath =
 
 export default function Page() {
   return (
-    <main className="relative flex h-[100dvh] flex-col overflow-hidden bg-void text-paper selection:bg-gold selection:text-ink">
-      {/* panorama backdrop */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/world-journey.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-      />
-
-      {/* comet travelling the flight path */}
-      <svg
-        viewBox="0 0 2000 1072"
-        preserveAspectRatio="xMidYMin slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <circle className="comet" r="7" fill="#fff6dc">
-          <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
-        </circle>
-        <circle className="comet" r="18" fill="#D4AF37" opacity="0.5" filter="blur(6px)">
-          <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
-          <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
-        </circle>
-      </svg>
-
-      {/* soften the water so cards and copy read cleanly */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-void via-void/85 to-transparent" />
-
+    <main className="relative flex min-h-[100dvh] flex-col bg-void text-paper selection:bg-gold selection:text-ink md:h-[100dvh] md:overflow-hidden">
       {/* ── CITIES ─────────────────────────────────────────────────────── */}
-      <div className="relative mt-[3vh] flex w-full flex-col gap-6 px-6 md:px-10 lg:flex-row lg:items-start lg:gap-12">
-        {/* on desktop the heading floats mid-left, below the cities row */}
-        <div className="shrink-0 lg:fixed lg:left-10 lg:top-[50vh]">
-          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">The Ecosystem</p>
-          <h1 className="font-display text-[1.8rem] font-normal leading-tight text-paper md:text-[2.4rem]">
-            Five worlds.
-            <br />
-            One vision.
-          </h1>
-        </div>
+      <div className="relative z-10 order-1 mx-auto mt-6 grid w-full grid-cols-3 gap-x-4 gap-y-4 px-5 sm:grid-cols-6 md:mt-[3vh] md:px-10">
+        {cities.map((c) => (
+          <div key={c.name}>
+            <p className="font-display text-[15px] text-paper md:text-lg">{c.name}</p>
+            <p className="mt-0.5 text-[10px] leading-snug text-paper-70 md:text-[11px]">{c.body}</p>
+          </div>
+        ))}
+      </div>
 
-        <div className="grid flex-1 grid-cols-3 gap-x-6 gap-y-4 sm:grid-cols-6">
-          {cities.map((c) => (
-            <div key={c.name}>
-              <p className="font-display text-base text-paper md:text-lg">{c.name}</p>
-              <p className="mt-1 text-[10px] leading-snug text-paper-70 md:text-[11px]">{c.body}</p>
-            </div>
-          ))}
-        </div>
+      {/* panorama: full, uncropped strip on mobile; full-screen backdrop from md up */}
+      <div className="pointer-events-none relative order-2 mt-4 aspect-[2000/1072] w-full md:absolute md:inset-0 md:order-none md:mt-0 md:aspect-auto">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/world-journey.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+
+        {/* comet travelling the flight path */}
+        <svg
+          viewBox="0 0 2000 1072"
+          preserveAspectRatio="xMidYMin slice"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <circle r="7" fill="#fff6dc">
+            <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
+          </circle>
+          <circle r="18" fill="#D4AF37" opacity="0.5" filter="blur(6px)">
+            <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
+            <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+
+        {/* soften the water so cards and copy read cleanly */}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-void to-transparent md:h-[58%] md:via-void/85" />
       </div>
 
       {/* ── ECOSYSTEM ──────────────────────────────────────────────────── */}
-      <div className="relative mx-auto mt-auto w-full max-w-5xl px-6">
-        <div className="mb-6 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-          <p className="text-[12px] text-paper-70">Different expressions. Unified purpose.</p>
+      <div className="relative z-10 order-3 mx-auto mt-2 w-full max-w-5xl px-4 md:mt-auto md:px-6">
+        <div className="mb-4 flex justify-end">
           <a
             href="https://sunnyism.pro"
             target="_blank"
@@ -140,22 +128,20 @@ export default function Page() {
         </div>
 
         {/* curved fan gallery — five brand panels tilted like an opened hand of cards */}
-        <div className="flex items-end justify-center gap-2 pt-6 sm:gap-3 md:gap-4">
+        <div className="flex items-end justify-center gap-1.5 pt-4 sm:gap-3 md:gap-4 md:pt-6">
           {ecosystemBrands.map((b, i) => {
-            const isLive = b.href !== "#";
             const centerIndex = (ecosystemBrands.length - 1) / 2;
             const offset = i - centerIndex;
             const rotate = offset * 6.5;
-            const lift = Math.abs(offset) * 14;
+            const lift = Math.abs(offset) * 10;
             return (
               <a
                 key={b.name}
                 href={b.href}
-                target={isLive ? "_blank" : undefined}
-                rel={isLive ? "noopener noreferrer" : undefined}
-                className={`group relative h-[150px] w-[19%] max-w-[180px] shrink-0 overflow-hidden rounded-2xl shadow-[0_18px_40px_-12px_rgba(15,35,24,0.45)] transition-transform duration-500 ease-out [transform:rotate(var(--rot))_translateY(var(--lift))] hover:z-10 hover:[transform:rotate(0deg)_translateY(-10px)] sm:h-[190px] md:h-[min(240px,28vh)] ${
-                  isLive ? "cursor-pointer" : "cursor-default"
-                }`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={b.name}
+                className="group relative aspect-[3/4] w-[19%] max-w-[180px] shrink-0 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(15,35,24,0.45)] transition-transform duration-500 ease-out [transform:rotate(var(--rot))_translateY(var(--lift))] hover:z-10 hover:[transform:rotate(0deg)_translateY(-10px)] md:aspect-auto md:h-[min(240px,28vh)] md:rounded-2xl"
                 style={
                   {
                     "--rot": `${rotate}deg`,
@@ -165,7 +151,7 @@ export default function Page() {
                   } as CSSProperties
                 }
               >
-                <div className="absolute inset-x-0 top-0 bottom-14 flex items-center justify-center p-5">
+                <div className="absolute inset-0 flex items-center justify-center p-2 sm:p-4 md:p-5">
                   {b.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -177,19 +163,12 @@ export default function Page() {
                     <b.Icon size={26} color={b.accent} />
                   )}
                 </div>
-                <div className="absolute inset-x-0 bottom-0 px-2 pb-3 text-center sm:px-3">
-                  <p className="flex items-center justify-center gap-1 text-[10px] font-medium text-white sm:text-[12px]">
-                    {b.name}
-                    {isLive && <ExternalLinkIcon size={9} color="rgba(255,255,255,0.6)" />}
-                  </p>
-                  <p className="mt-0.5 hidden text-[9px] leading-snug text-white/60 sm:block">{b.tag}</p>
-                </div>
               </a>
             );
           })}
         </div>
 
-        <p className="mt-8 mb-[4vh] text-center text-[11px] leading-relaxed text-paper-70 md:text-[12px]">
+        <p className="mt-8 mb-8 text-center text-[11px] leading-relaxed text-paper-70 md:mb-[4vh] md:text-[12px]">
           Different expressions, one philosophy — brands that solve real human needs,
           <br className="hidden sm:block" />
           built with technology and care.
