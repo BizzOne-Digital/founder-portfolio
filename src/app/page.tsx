@@ -74,7 +74,7 @@ export default function Page() {
   return (
     <main className="relative flex min-h-[100dvh] flex-col bg-void text-paper selection:bg-gold selection:text-ink md:h-[100dvh] md:overflow-hidden">
       {/* ── CITIES ─────────────────────────────────────────────────────── */}
-      <div className="relative z-10 order-1 mx-auto mt-6 grid w-full grid-cols-3 gap-x-4 gap-y-4 px-5 sm:grid-cols-6 md:mt-[3vh] md:px-10">
+      <div className="relative z-10 order-1 mx-auto mt-[3vh] hidden w-full grid-cols-6 gap-x-4 px-5 md:grid md:px-10">
         {cities.map((c) => (
           <div key={c.name}>
             <p className="font-display text-[15px] text-paper md:text-lg">{c.name}</p>
@@ -84,7 +84,7 @@ export default function Page() {
       </div>
 
       {/* panorama: full, uncropped strip on mobile; full-screen backdrop from md up */}
-      <div className="pointer-events-none relative order-2 mt-4 aspect-[2000/1072] w-full md:absolute md:inset-0 md:order-none md:mt-0 md:aspect-auto">
+      <div className="pointer-events-none relative order-2 aspect-[2000/1072] w-full md:absolute md:inset-0 md:order-none md:mt-0 md:aspect-auto">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/world-journey.png"
@@ -100,14 +100,25 @@ export default function Page() {
           className="absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          <circle r="7" fill="#fff6dc">
+          <circle r="10" fill="#fff6dc">
             <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
           </circle>
-          <circle r="18" fill="#D4AF37" opacity="0.5" filter="blur(6px)">
+          <circle r="26" fill="#D4AF37" opacity="0.5" filter="blur(8px)">
             <animateMotion dur="9s" repeatCount="indefinite" path={flightPath} />
             <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
           </circle>
+          {/* plane flying the route, nose follows the curve */}
+          <g>
+            <path
+              d="M-44 0 L22 -5 L44 0 L22 5 Z M2 -4 L-14 -34 L-4 -34 L18 -4 Z M2 4 L-14 34 L-4 34 L18 4 Z M-36 -2 L-46 -16 L-39 -16 L-28 -2 Z M-36 2 L-46 16 L-39 16 L-28 2 Z"
+              fill="#ffffff"
+              stroke="#c9a24a"
+              strokeWidth="2"
+            />
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" path={flightPath} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite" />
+          </g>
         </svg>
 
         {/* soften the water so cards and copy read cleanly */}
@@ -169,9 +180,7 @@ export default function Page() {
         </div>
 
         <p className="mt-8 mb-8 text-center text-[11px] leading-relaxed text-paper-70 md:mb-[4vh] md:text-[12px]">
-          Different expressions, one philosophy — brands that solve real human needs,
-          <br className="hidden sm:block" />
-          built with technology and care.
+          Different industries. One vision. Creating value that matters.
         </p>
       </div>
     </main>
