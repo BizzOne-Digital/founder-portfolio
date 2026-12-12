@@ -179,7 +179,7 @@ export default function Page() {
         </div>
 
         {/* curved fan gallery — five brand panels tilted like an opened hand of cards */}
-        <div className="order-1 flex flex-wrap items-end justify-center gap-3 sm:gap-4 md:flex-nowrap md:gap-4 md:pt-6">
+        <div className="order-1 flex flex-wrap items-end justify-center gap-x-4 gap-y-5 px-4 sm:gap-4 md:flex-nowrap md:gap-4 md:pt-6">
           {ecosystemBrands.map((b, i) => {
             const centerIndex = (ecosystemBrands.length - 1) / 2;
             const offset = i - centerIndex;
@@ -192,12 +192,13 @@ export default function Page() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={b.name}
-                className="group relative aspect-[3/4] w-[29%] max-w-[180px] shrink-0 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(15,35,24,0.45)] transition-transform duration-500 ease-out md:w-[19%] md:[transform:rotate(var(--rot))_translateY(var(--lift))] md:hover:z-10 md:hover:[transform:rotate(0deg)_translateY(-10px)] md:aspect-auto md:h-[min(240px,28vh)] md:rounded-2xl"
+                className="group relative aspect-[3/4] w-[23%] max-w-[180px] max-md:animate-[cardFloat_4s_ease-in-out_infinite] shrink-0 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(15,35,24,0.45)] transition-transform duration-500 ease-out md:w-[19%] md:[transform:rotate(var(--rot))_translateY(var(--lift))] md:hover:z-10 md:hover:[transform:rotate(0deg)_translateY(-10px)] md:aspect-auto md:h-[min(240px,28vh)] md:rounded-2xl"
                 style={
                   {
                     "--rot": `${rotate}deg`,
                     "--lift": `${lift}px`,
                     transformOrigin: "bottom center",
+                    animationDelay: `${i * 0.4}s`,
                     background: `linear-gradient(160deg, ${b.accent}66 0%, #1B3B2B 72%)`,
                   } as CSSProperties
                 }

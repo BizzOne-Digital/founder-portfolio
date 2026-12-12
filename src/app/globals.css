@@ -113,3 +113,9 @@ body {
     filter: none !important;
   }
 }
+
+/* gentle bob for the brand cards on mobile */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
